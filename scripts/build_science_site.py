@@ -233,22 +233,23 @@ def compilar_portada(despachos, articulos):
     # 2. Grid de Despachos del Observatorio (Resto de despachos)
     despachos_cards = []
     for d in despachos[1:]:
-        doi_card = f'<span class="fecha">DOI: <a href="https://doi.org/{d.get("doi")}" target="_blank">{d.get("doi")} ↗</a></span>' if d.get('doi') else '<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">Depósito Zenodo en proceso</span>'
+        doi_card = f'<span class="fecha">DOI: <a href="https://doi.org/{d.get("doi")}" target="_blank">{d.get("doi")} ↗</a></span>' if d.get('doi') else (f'<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">{d.get("etiqueta_estado")}</span>' if d.get('etiqueta_estado') else '<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">Depósito Zenodo en proceso</span>')
+        card_badge = d.get('badge_tipo', 'BOLETÍN PROPIO')
         card = f"""
       <article class="tarjeta {d.get('categoria_slug', 'cat-teledeteccion')}">
-        <a class="tarjeta-imagen-enlace" href="/despachos/{d.get('slug')}.html">
+        <a class="tarjeta-imagen-enlace" href="despachos/{d.get('slug')}.html">
           <figure class="noticia-imagen">
             <span class="categoria-badge">{d.get('categoria')}</span>
-            <img src="{d.get('imagen')}" alt="{d.get('titulo')}" loading="lazy">
+            <img src="{str(d.get('imagen', '')).lstrip('/')}" alt="{d.get('titulo')}" loading="lazy">
             <figcaption>{d.get('imagen_pie', 'Telemetría')}</figcaption>
           </figure>
         </a>
         <div class="tarjeta-cuerpo">
           <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
             <span class="eyebrow-categoria">{d.get('id')}</span>
-            <span class="badge-despacho-propio">BOLETÍN PROPIO</span>
+            <span class="badge-despacho-propio">{card_badge}</span>
           </div>
-          <h3 class="tarjeta-titulo"><a href="/despachos/{d.get('slug')}.html">{d.get('titulo')}</a></h3>
+          <h3 class="tarjeta-titulo"><a href="despachos/{d.get('slug')}.html">{d.get('titulo')}</a></h3>
           <p class="tarjeta-resumen">{d.get('resumen')}</p>
           <div class="noticia-meta">
             <span class="fuente">Autor: {d.get('autor')}</span>

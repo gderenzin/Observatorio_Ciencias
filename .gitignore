@@ -3,3 +3,5 @@ __pycache__/
 .env
 .venv/
 data/nuevas_ciencias_hoy.json
+data/borrador_div_2026_002.yaml
+data/vista_previa_div_2026_002.html
