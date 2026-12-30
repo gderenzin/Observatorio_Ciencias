@@ -1317,3 +1317,133 @@ h1, h2, h3 {
     margin: var(--sp-5) auto;
   }
 }
+
+/* ---------- Parche Responsive Móvil (Cero desborde horizontal) ---------- */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.contenido-principal,
+.noticia-detalle,
+.noticia-cuerpo-texto,
+.destacada,
+.tarjeta {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.noticia-cuerpo-texto img,
+.noticia-detalle img,
+.noticia-detalle figure,
+.noticia-detalle svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.noticia-cuerpo-texto code,
+.noticia-cuerpo-texto a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 1023px) {
+  .layout-grid-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cabecera-contenido {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .marca-enlace {
+    max-width: 100%;
+  }
+
+  .marca-titulo {
+    font-size: 16px;
+  }
+
+  .marca-byline {
+    font-size: 11px;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    gap: 12px;
+    padding-bottom: 4px;
+  }
+
+  .nav a {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    font-size: 13px;
+  }
+
+  .noticia-cuerpo-texto {
+    font-size: 15.5px !important;
+    line-height: 1.65 !important;
+  }
+
+  .noticia-cuerpo-texto p {
+    text-align: left !important;
+  }
+
+  .noticia-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .noticia-detalle-cabecera > div {
+    flex-wrap: wrap;
+  }
+
+  .pie-contenido {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .noticia-detalle {
+    padding: 14px;
+  }
+
+  .noticia-detalle-titulo {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  .noticia-cuerpo-texto h3 {
+    font-size: 16.5px !important;
+  }
+
+  .noticia-cuerpo-texto table {
+    font-size: 12px !important;
+  }
+
+  .noticia-cuerpo-texto th,
+  .noticia-cuerpo-texto td {
+    padding: 6px 7px !important;
+  }
+
+  .destacada-cuerpo,
+  .tarjeta-cuerpo {
+    padding: 14px;
+  }
+
+  .subtitulo-pagina {
+    font-size: 12px;
+  }
+}
