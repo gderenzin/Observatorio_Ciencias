@@ -1,10 +1,134 @@
 # ==============================================================================
-# DESPACHOS DE INVESTIGACIÓN TÉCNICA APROBADOS DEL OBSERVATORIO
+# DESPACHOS DE INVESTIGACIÓN Y NOTAS DE DIVULGACIÓN APROBADAS DEL OBSERVATORIO
 # ==============================================================================
-# Autor Principal: Prof. Ing. Feddor Gabriel Derenzin Martínez
+# Autor Principal: Prof. Feddor Gabriel Derenzin Martínez
 # Filiación: DERENZIN S.A.S.
-# Regla de Oro: Ningún despacho se publica sin revisión previa exhaustiva por el autor.
+# Regla de Oro: Ningún contenido se publica sin revisión previa del autor.
 # Los borradores pendientes residen en data/borradores_pendientes.yaml
 # ==============================================================================
 
-despachos: []
+despachos:
+  - id: "DIV-2026-001"
+    slug: "ojos-fijos-35786-km-goes19-tormentas-ecuador"
+    titulo: "Ojos fijos a 35.786 kilómetros: qué es el satélite GOES-19 y cómo vigila las tormentas sobre el Ecuador"
+    titulo_en: "Fixed Eyes at 35,786 Kilometers: What GOES-19 Is and How It Monitors Storms over Ecuador"
+    fecha: "2026-12-30"
+    autor: "Prof. Feddor Gabriel Derenzin Martínez"
+    categoria: "Meteorología Satelital"
+    categoria_slug: "cat-teledeteccion"
+    eyebrow: "Publicación Inaugural • Fundamentos de Teledetección"
+    badge_tipo: "DIVULGACIÓN CIENTÍFICA"
+    etiqueta_estado: "Nota técnica fundacional • Serie Teledetección"
+    cta_texto: "Leer el artículo completo →"
+    imagen: "/imagenes/goes19_ecuador_banda13_glm.jpg"
+    imagen_pie: "Vista panorámica de Ecuador continental y Galápagos (30 de diciembre de 2026, captura previa a las 16:12, hora de Ecuador): GOES-19 ABI Banda 13 (10,3 µm) y descargas del sensor GLM. La paleta de colores corresponde al visor de geo.euroamericano.edu.ec (no equivale exactamente a la escala esquemática de la Figura 2). Fuente de datos abiertos: NOAA/NESDIS."
+    activo_relacionado: "Observatorio Climatológico Académico (geo.euroamericano.edu.ec)"
+    resumen: "Lanzado el 25 de junio de 2024 y operativo como GOES East desde el 7 de abril de 2025, GOES-19 permanece estacionado a 35.786 km sobre el ecuador (75,2° O). Esta nota explica qué miden sus sensores ABI y GLM, cómo se complementa con satélites de observación terrestre como Sentinel-2 y cuáles son los límites físicos de sus mediciones sobre Ecuador."
+    palabras_clave:
+      - "GOES-19"
+      - "Órbita Geoestacionaria"
+      - "ABI Banda 13"
+      - "GLM"
+      - "Teledetección"
+      - "Ecuador"
+    cuerpo_html: |
+      <p style="text-align: justify;">
+        ¿Cómo logra una plataforma colocada a <strong>35.786 kilómetros</strong> de la superficie terrestre seguir la evolución de una tormenta sobre el golfo de Guayaquil casi en tiempo real? A diferencia de los satélites que recorren el planeta de polo a polo, la serie <em>Geostationary Operational Environmental Satellite</em> (GOES) de la NOAA gira al mismo ritmo angular que la rotación de la Tierra. Desde nuestra perspectiva en tierra, el satélite permanece suspendido sobre un punto fijo del ecuador: <strong>75,2° O</strong> en el caso de <strong>GOES-19</strong>, lanzado el <strong>25 de junio de 2024</strong> y operativo como <em>GOES East</em> desde el <strong>7 de abril de 2025</strong>.
+      </p>
+
+      <h3 style="font-size: 18px; margin-top: 28px; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">1. Por qué existen dos familias de satélites (GEO frente a LEO)</h3>
+      <p style="text-align: justify;">
+        En teledetección no existe un satélite universal que lo haga todo bien. La física orbital impone un compromiso inevitable entre <strong>frecuencia temporal</strong> (cada cuánto se obtiene una imagen) y <strong>resolución espacial</strong> (qué tan pequeño es el detalle que se distingue en el suelo). Por esa razón, la vigilancia ambiental sobre el Ecuador combina dos arquitecturas complementarias:
+      </p>
+
+      <figure style="margin: 20px 0; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #071120;">
+        <img src="../imagenes/goes19_geo_vs_leo.svg" alt="Comparación orbital GEO (GOES-19) frente a LEO (Sentinel-2)" style="width: 100%; height: auto; display: block;">
+        <figcaption style="padding: 10px 14px; font-size: 12px; color: #cbd5e1; background: #0b192c; border-top: 1px solid #1e3a5f;">
+          Figura 1. Compromiso físico entre frecuencia temporal y resolución espacial: órbita geoestacionaria (GOES-19, 35.786 km) frente a órbita polar de observación terrestre (Sentinel-2, ~786 km). Elaboración propia basada en documentación pública NOAA/NASA y ESA.
+        </figcaption>
+      </figure>
+
+      <p style="text-align: justify;">
+        Si el objetivo es medir estrés hídrico en una parcela de maíz o arroz, un píxel de dos kilómetros de GOES-19 no sirve: se requieren los <strong>10 a 20 metros</strong> de <strong>Sentinel-2</strong>, según la banda que se use. En el caso de satélites polares <em>meteorológicos</em>, la revisita es diaria; en satélites de observación terrestre de alta resolución como Sentinel-2, dos unidades idénticas trabajando en pareja cubren el mismo punto cada 5 días. Cuando una nube convectiva crece en media hora sobre la cuenca baja del Guayas, esperar días por un paso polar es inútil: ahí es indispensable un ojo fijo en órbita geoestacionaria.
+      </p>
+
+      <h3 style="font-size: 18px; margin-top: 28px; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">2. Qué instrumentos lleva GOES-19 para vigilar la atmósfera</h3>
+      <p style="text-align: justify;">
+        GOES-19 transporta dos sensores fundamentales para el seguimiento meteorológico y convectivo de Sudamérica:
+      </p>
+
+      <div style="overflow-x: auto; margin: 18px 0;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; border: 1px solid #cbd5e1;">
+          <thead>
+            <tr style="background: #0f172a; color: #ffffff; text-align: left;">
+              <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Instrumento</th>
+              <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Magnitud física medida</th>
+              <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Resolución en nadir</th>
+              <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Uso principal en el litoral</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>ABI Banda 13</strong> (10,3 µm)</td>
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Radiancia térmica infrarroja convertida a temperatura de brillo (<em>T<sub>b</sub></em>) mediante la ley de Planck.</td>
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">~2 km</td>
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Identificar topes nubosos fríos compatibles con convección profunda (o cirros densos).</td>
+            </tr>
+            <tr style="background: #f8fafc;">
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>GLM</strong> (777,4 nm)</td>
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Destellos ópticos de oxígeno atómico generados por descargas eléctricas (nube-nube y nube-tierra).</td>
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">~8 km (hasta ~14 km al borde)</td>
+              <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Observa de forma continua con cuadros de 2 ms y entrega archivos cada 20 s.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure style="margin: 20px 0; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #0f172a;">
+        <img src="../imagenes/goes19_abi_b13_escala_tb.svg" alt="Escala de temperatura de brillo ABI Banda 13 (10,3 micrómetros)" style="width: 100%; height: auto; display: block;">
+        <figcaption style="padding: 10px 14px; font-size: 12px; color: #cbd5e1; background: #1e293b; border-top: 1px solid #334155;">
+          Figura 2. Guía rápida de lectura del canal infrarrojo limpio <strong>ABI Banda 13 (10,3 µm)</strong>. Elaboración propia con los umbrales empleados por Robaina et al. (2025) en su estudio sobre Ecuador: 241 K (−32 °C) y 225 K (−48 °C; allí combinado con criterios de área, duración y lluvia). Los tonos muy fríos son compatibles con tormentas intensas, aunque los cirros densos y los yunques también se ven muy fríos.
+        </figcaption>
+      </figure>
+
+      <p style="text-align: justify;">
+        En términos prácticos, la <strong>Banda 13 (10,3 µm)</strong> funciona como un termómetro remoto que no necesita luz solar, por lo que opera igual de bien a medianoche que al mediodía. En una atmósfera tropical estándar, cerca de los <strong>9 a 10 km</strong> de altitud la cima de la nube ya desciende por debajo de <strong>241 K (−32 °C)</strong>; hacia los <strong>12 km</strong>, cae por debajo de <strong>225 K (−48 °C)</strong>, umbrales empleados por Robaina et al. (2025) en su estudio sobre Ecuador (donde 225 K se combina con criterios de área, duración y precipitación). Como una nube alta y fría no siempre es una tormenta activa (los cirros densos y los yunques que deja una tormenta también se ven muy fríos), se contrasta con el sensor óptico <strong>GLM</strong>, que observa de forma continua con cuadros de 2 ms, agrupa los pulsos en <em>events</em>, <em>groups</em> y <em>flashes</em>, y empaqueta un archivo cada 20 segundos.
+      </p>
+
+      <div style="background: #f8fafc; border-left: 4px solid #0f172a; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 18px 20px; margin: 26px 0;">
+        <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #0f172a; margin: 0 0 10px 0;">
+          Qué mide y qué no mide GOES-19 (límites físicos y alcance)
+        </h4>
+        <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #334155;">
+          <li><strong>Lo que GOES-19 sí observa de forma directa:</strong> radiancia térmica de los topes nubosos y pulsos ópticos de descargas eléctricas que emergen por la parte superior de las nubes.</li>
+          <li><strong>Lo que GOES-19 no mide de forma directa:</strong> no registra milímetros de lluvia caídos en una calle ni el nivel de un río o marea. Esas variables requieren pluviómetros, radares meteorológicos o mareógrafos en superficie.</li>
+          <li><strong>Nube fría no siempre es tormenta:</strong> los cirros altos y densos, como los yunques de tormentas ya debilitadas, también muestran temperaturas muy bajas en Banda 13; por eso conviene contrastar con el GLM.</li>
+          <li><strong>El GLM no distingue tipo de descarga:</strong> registra destellos totales, sin diferenciar si un rayo ocurrió dentro de la nube o si cayó a tierra (Cintineo et al., 2022).</li>
+          <li><strong>Efecto de paralaje cuantificado:</strong> por el ángulo inclinado de visión sobre topes nubosos de 14 a 17 km de altura, la posición aparente puede desplazarse entre <strong>1,5 y 1,8 km en Guayaquil</strong> y entre <strong>4,5 y 5,5 km en Santa Cruz (Galápagos)</strong> respecto a su base real (cálculo geométrico propio; sobre el efecto, véase Bernal Ayala et al., 2023).</li>
+          <li><strong>Atenuación óptica en GLM:</strong> en nubes ópticamente muy densas o bajo fuerte iluminación solar diurna, una fracción de las descargas no alcanza suficiente contraste para ser detectada (Thiel et al., 2020).</li>
+          <li><strong>Aviso al público:</strong> esta publicación tiene fines estrictamente educativos y de divulgación científica. <strong>No constituye un boletín ni una alerta meteorológica oficial</strong>; para información oficial de emergencia en Ecuador deben consultarse los canales del INAMHI y de la Secretaría Nacional de Gestión de Riesgos (SNGR).</li>
+        </ul>
+      </div>
+
+      <h3 style="font-size: 18px; margin-top: 28px; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">3. Dónde consultar estos datos abiertos en tiempo real</h3>
+      <p style="text-align: justify;">
+        Los archivos crudos de GOES-19 son datos abiertos de acceso público (Open Data) provistos por NOAA/NESDIS. El <a href="https://geo.euroamericano.edu.ec" target="_blank" rel="noopener" style="color: #0369a1; font-weight: 600;">Observatorio Climatológico Académico (geo.euroamericano.edu.ec)</a> del Instituto Tecnológico Universitario EuroAmericano visualiza esa telemetría junto con estaciones mareográficas costeras de la red UNESCO/IOC, diferenciando siempre dato observado de interpretación. De forma complementaria, la vigilancia solar y geomagnética del mismo ecosistema satelital puede seguirse en <a href="https://espacial.euroamericano.edu.ec" target="_blank" rel="noopener" style="color: #0369a1; font-weight: 600;">espacial.euroamericano.edu.ec</a>.
+      </p>
+
+      <h3 style="font-size: 16px; margin-top: 28px; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">Fuentes y lecturas recomendadas</h3>
+      <ul style="margin: 12px 0 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.75; color: #334155;">
+        <li><strong>Robaina et al. (2025):</strong> Mesoscale Convective Systems over Ecuador: Climatology, Trends and Teleconnections, <em>Atmosphere</em>, 16(10), 1157 — <a href="https://doi.org/10.3390/atmos16101157" target="_blank" rel="noopener" style="color: #0369a1;">10.3390/atmos16101157 ↗</a></li>
+        <li><strong>Bernal Ayala et al. (2023):</strong> Parallax Shift in GOES ABI Data, <em>Journal of Operational Meteorology</em>, 11(2), 14–23 — <a href="https://doi.org/10.15191/nwajom.2023.1102" target="_blank" rel="noopener" style="color: #0369a1;">10.15191/nwajom.2023.1102 ↗</a></li>
+        <li><strong>Cintineo et al. (2022):</strong> ProbSevere LightningCast: A Deep-Learning Model for Satellite-Based Lightning Nowcasting, <em>Weather and Forecasting</em>, 37(7), 1239–1257 — <a href="https://doi.org/10.1175/WAF-D-22-0019.1" target="_blank" rel="noopener" style="color: #0369a1;">10.1175/WAF-D-22-0019.1 ↗</a></li>
+        <li><strong>Thiel et al. (2020):</strong> GLM and ABI Characteristics of Severe and Convective Storms, <em>J. Geophys. Res. Atmos.</em>, 125(17), e2020JD032858 — <a href="https://doi.org/10.1029/2020JD032858" target="_blank" rel="noopener" style="color: #0369a1;">10.1029/2020JD032858 ↗</a></li>
+        <li><strong>Rudlosky &amp; Virts (2021):</strong> Dual Geostationary Lightning Mapper Observations, <em>Monthly Weather Review</em>, 149(4), 979–998 — <a href="https://doi.org/10.1175/MWR-D-20-0242.1" target="_blank" rel="noopener" style="color: #0369a1;">10.1175/MWR-D-20-0242.1 ↗</a></li>
+        <li><strong>Schmit et al. (2017):</strong> A Closer Look at the ABI on the GOES-R Series, <em>Bull. Amer. Meteor. Soc.</em> (referencia fundacional) — <a href="https://doi.org/10.1175/BAMS-D-15-00230.1" target="_blank" rel="noopener" style="color: #0369a1;">10.1175/BAMS-D-15-00230.1 ↗</a></li>
+        <li><strong>Goodman et al. (2013):</strong> The GOES-R Geostationary Lightning Mapper (GLM), <em>Atmospheric Research</em> (referencia fundacional) — <a href="https://doi.org/10.1016/j.atmosres.2013.01.006" target="_blank" rel="noopener" style="color: #0369a1;">10.1016/j.atmosres.2013.01.006 ↗</a></li>
+        <li><strong>NOAA / NESDIS (2025):</strong> GOES-19 Now Operational as GOES East — <a href="https://www.nesdis.noaa.gov/news/noaas-goes-19-now-operational-goes-east-providing-critical-new-data-forecasters" target="_blank" rel="noopener" style="color: #0369a1;">nesdis.noaa.gov ↗</a></li>
+        <li><strong>NOAA / STAR:</strong> ABI Band 13 Quick Guide (10.3 µm) — <a href="https://star.nesdis.noaa.gov/GOES/documents/ABIQuickGuide_Band13.pdf" target="_blank" rel="noopener" style="color: #0369a1;">ABIQuickGuide_Band13.pdf ↗</a></li>
+        <li><strong>NOAA / GLM:</strong> Full Validation Product Performance Guide — <a href="https://www.noaasis.noaa.gov/pdf/ps-pvr/goes-16/GLM/Full/GOES16_GLM_FullValidation_ProductPerformanceGuide.pdf" target="_blank" rel="noopener" style="color: #0369a1;">GOES16_GLM_FullValidation_ProductPerformanceGuide.pdf ↗</a></li>
+      </ul>
+
+      <div style="margin-top: 20px; padding: 14px 16px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 13px; color: #475569;">
+        <strong>Declaración de transparencia:</strong> Redacción asistida por IA; revisada y validada por F. Derenzin.
+      </div>

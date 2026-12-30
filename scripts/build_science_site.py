@@ -60,40 +60,40 @@ def cargar_datos():
 
     return despachos, articulos
 
-def render_cabecera(activo="inicio"):
+def render_cabecera(activo="inicio", prefix=""):
     nav_inicio = 'class="activo"' if activo == "inicio" else ""
     nav_archivo = 'class="activo"' if activo == "archivo" else ""
 
     return f"""
   <header class="cabecera">
     <div class="cabecera-contenido">
-      <a href="/index.html" class="marca-enlace">
-        <img src="/assets/logo-derenzin.png" alt="DERENZIN" class="marca-logo">
+      <a href="{prefix}index.html" class="marca-enlace">
+        <img src="{prefix}assets/logo-derenzin.png" alt="DERENZIN" class="marca-logo">
         <div class="marca-texto">
           <span class="marca-titulo">Observatorio de Ciencias</span>
           <span class="marca-byline">Teledetección, Geociencias & Clima Espacial • <strong>DERENZIN S.A.S.</strong></span>
         </div>
       </a>
       <nav class="nav">
-        <a href="/index.html" {nav_inicio}>Portada</a>
-        <a href="/archivo.html" {nav_archivo}>Archivo</a>
+        <a href="{prefix}index.html" {nav_inicio}>Portada</a>
+        <a href="{prefix}archivo.html" {nav_archivo}>Archivo</a>
         <a href="https://geo.euroamericano.edu.ec" target="_blank" rel="noopener noreferrer">Observatorio Litoral ↗</a>
         <a href="https://espacial.euroamericano.edu.ec" target="_blank" rel="noopener noreferrer">Clima Espacial ↗</a>
         <a href="https://noticias.derenzin.com" target="_blank" rel="noopener noreferrer">Ciberseguridad ↗</a>
       </nav>
     </div>
   </header>
-  <script src="/assets/cabecera-sticky.js" defer></script>
+  <script src="{prefix}assets/cabecera-sticky.js" defer></script>
     """
 
-def render_pie():
+def render_pie(prefix=""):
     year = datetime.now().year
     return f"""
   <footer class="pie">
     <div class="pie-contenido">
       <div class="pie-marca">
         <a href="https://derenzin.com" target="_blank" rel="noopener noreferrer" class="pie-marca-enlace">
-          <img src="/assets/logo-derenzin.png" alt="DERENZIN" class="pie-logo">
+          <img src="{prefix}assets/logo-derenzin.png" alt="DERENZIN" class="pie-logo">
           <span class="pie-marca-nombre">DERENZIN S.A.S.</span>
         </a>
         <p class="pie-tagline">Centro de Teledetección y Heliofísica de DERENZIN S.A.S. — <a href="https://derenzin.com" target="_blank" rel="noopener noreferrer">derenzin.com ↗</a></p>
@@ -101,14 +101,14 @@ def render_pie():
       <div class="pie-legal">
         <p><strong>Portal Científico Independiente:</strong> Plataforma de análisis e investigación de DERENZIN S.A.S., basada en datos satelitales abiertos de libre acceso público (Open Data) provistos por agencias científicas internacionales (NOAA, NASA y Programa Copernicus de la Unión Europea).</p>
         <p class="pie-fuentes">Fuentes de Telemetría Pública: NOAA GOES-19 ABI/GLM, NASA GSFC SDO/AIA, Constelación Copernicus Sentinel y NOAA SWPC.</p>
-        <p class="pie-copyright">© {year} DERENZIN S.A.S. — Prof. Ing. Feddor Gabriel Derenzin Martínez. Todos los derechos reservados.</p>
+        <p class="pie-copyright">© {year} DERENZIN S.A.S. — Prof. Feddor Gabriel Derenzin Martínez. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
     """
 
-def render_sidebar():
-    return """
+def render_sidebar(prefix=""):
+    return f"""
       <aside class="sidebar-noticia">
         <div class="sidebar-noticia-sticky">
           <!-- Widget 1: Observatorio Litoral (geo.euroamericano.edu.ec) -->
@@ -118,10 +118,10 @@ def render_sidebar():
               <span style="font-size: 10px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 2px 6px; border-radius: 3px;">● EN VIVO</span>
             </div>
             <div style="width: 100%; height: 180px; border-radius: var(--radio-chico); overflow: hidden; border: 1px solid var(--borde); margin-bottom: 10px; background: #070d1e; position: relative;">
-              <iframe src="/mini-mapa.html" title="Consola Leaflet de Radar y Telemetría del Litoral" style="width: 100%; height: 100%; border: 0; display: block;" loading="lazy"></iframe>
+              <iframe src="{prefix}mini-mapa.html" title="Consola Leaflet de Radar y Telemetría del Litoral" style="width: 100%; height: 100%; border: 0; display: block;" loading="lazy"></iframe>
             </div>
             <p style="font-size: 12px; color: var(--texto-tenue); margin: 0 0 10px 0; line-height: 1.45;">
-              Sensor <strong>GOES-19 GLM</strong> de rayos cada 20s, canales ABI infrarrojos y estaciones mareográficas públicas de libre acceso en tiempo real.
+              Sensor <strong>GOES-19 GLM</strong> (cuadros de 2 ms, archivos cada 20 s), canales ABI infrarrojos y estaciones mareográficas públicas de libre acceso en tiempo real.
             </p>
             <a href="https://geo.euroamericano.edu.ec" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 8px 12px; background: #0f172a; color: #38bdf8; font-size: 11px; font-weight: 700; border-radius: var(--radio-chico); text-decoration: none; border: 1px solid #1e293b; box-sizing: border-box;">
               Acceder a geo.euroamericano.edu.ec ↗
@@ -135,10 +135,10 @@ def render_sidebar():
               <span style="font-size: 10px; font-weight: 700; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 3px;">● CICLO 25</span>
             </div>
             <a href="https://espacial.euroamericano.edu.ec" target="_blank" rel="noopener" style="display: block; position: relative; overflow: hidden; border-radius: var(--radio-chico); border: 1px solid var(--borde); margin-bottom: 10px; background: #000;">
-              <video autoplay loop muted playsinline poster="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0131.jpg" style="width: 100%; height: 160px; object-fit: cover; display: block;" onerror="this.poster='/imagenes/suvi_flare_131.png'">
+              <video autoplay loop muted playsinline poster="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0131.jpg" style="width: 100%; height: 160px; object-fit: cover; display: block;" onerror="this.poster='{prefix}imagenes/suvi_flare_131.png'">
                 <source src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0131.mp4" type="video/mp4">
                 <source src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.mp4" type="video/mp4">
-                <source src="/assets/video/solar_flare_loop.mp4" type="video/mp4">
+                <source src="{prefix}assets/video/solar_flare_loop.mp4" type="video/mp4">
               </video>
               <div style="position: absolute; bottom: 6px; left: 6px; background: rgba(3, 7, 18, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; padding: 2px 6px; display: flex; align-items: center; gap: 4px;">
                 <span style="width: 6px; height: 6px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
@@ -178,27 +178,34 @@ def compilar_portada(despachos, articulos):
     destacado = despachos[0] if despachos else None
     destacada_html = ""
     if destacado:
-        doi_destacado = f'<span class="fecha">DOI: <a href="https://doi.org/{destacado.get("doi")}" target="_blank">{destacado.get("doi")} ↗</a></span>' if destacado.get('doi') else '<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">Depósito Zenodo en proceso</span>'
+        if destacado.get("doi"):
+            doi_destacado = f'<span class="fecha">DOI: <a href="https://doi.org/{destacado.get("doi")}" target="_blank">{destacado.get("doi")} ↗</a></span>'
+        elif destacado.get("etiqueta_estado"):
+            doi_destacado = f'<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">{destacado.get("etiqueta_estado")}</span>'
+        else:
+            doi_destacado = '<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">Depósito Zenodo en proceso</span>'
+        eyebrow_dest = destacado.get("eyebrow", "Despacho Principal del Observatorio")
+        cta_dest = destacado.get("cta_texto", "Leer el despacho técnico completo →")
         destacada_html = f"""
     <article class="destacada {destacado.get('categoria_slug', 'cat-teledeteccion')}">
-      <a class="destacada-imagen-enlace" href="/despachos/{destacado.get('slug')}.html">
+      <a class="destacada-imagen-enlace" href="despachos/{destacado.get('slug')}.html">
         <figure class="noticia-imagen noticia-imagen--destacada">
           <span class="categoria-badge">{destacado.get('categoria')}</span>
-          <img src="{destacado.get('imagen')}" alt="{destacado.get('titulo')}" loading="eager" fetchpriority="high">
+          <img src="{str(destacado.get('imagen', '')).lstrip('/')}" alt="{destacado.get('titulo')}" loading="eager" fetchpriority="high">
           <figcaption>{destacado.get('imagen_pie', 'Telemetría Satelital')}</figcaption>
         </figure>
       </a>
       <div class="destacada-cuerpo">
-        <span class="destacada-eyebrow">Despacho Principal del Observatorio</span>
+        <span class="destacada-eyebrow">{eyebrow_dest}</span>
         <span class="eyebrow-categoria">Código: {destacado.get('id')}</span>
-        <h2 class="destacada-titulo"><a href="/despachos/{destacado.get('slug')}.html">{destacado.get('titulo')}</a></h2>
+        <h2 class="destacada-titulo"><a href="despachos/{destacado.get('slug')}.html">{destacado.get('titulo')}</a></h2>
         <p class="destacada-resumen">{destacado.get('resumen')}</p>
         <div class="noticia-meta">
-          <span class="fuente">Investigador: {destacado.get('autor')}</span>
-          <span class="fecha">Radicado: {formatear_fecha(destacado.get('fecha'))}</span>
+          <span class="fuente">Autor: {destacado.get('autor')}</span>
+          <span class="fecha">Publicado: {formatear_fecha(destacado.get('fecha'))}</span>
           {doi_destacado}
         </div>
-        <a class="destacada-cta" href="/despachos/{destacado.get('slug')}.html">Leer el despacho técnico completo →</a>
+        <a class="destacada-cta" href="despachos/{destacado.get('slug')}.html">{cta_dest}</a>
       </div>
     </article>
         """
@@ -307,15 +314,15 @@ def compilar_portada(despachos, articulos):
   <title>Observatorio de Ciencias — DERENZIN S.A.S.</title>
   <meta name="description" content="Plataforma de inteligencia satelital, teledetección multiespectral, dinámica oceanográfica y clima espacial. Un proyecto de DERENZIN S.A.S.">
   <link rel="canonical" href="https://ciencias.derenzin.com/">
-  <link rel="icon" href="/assets/favicon.png">
+  <link rel="icon" href="assets/favicon.png">
   <meta name="theme-color" content="#0052cc">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  {render_cabecera("inicio")}
+  {render_cabecera("inicio", prefix="")}
 
   <main class="contenido portada con-sidebar-grid">
     <h1 class="sr-only">Observatorio de Ciencias de la Tierra, Teledetección y Clima Espacial — DERENZIN S.A.S.</h1>
@@ -366,10 +373,31 @@ def compilar_despachos_detalle(despachos):
             doi_meta = f'<meta name="citation_doi" content="{doi_val}">'
             doi_meta_line = f'<span class="fecha">DOI Permanente: <a href="https://doi.org/{doi_val}" target="_blank" rel="noopener">{doi_val} ↗</a></span>'
             doi_apa = f"https://doi.org/{doi_val}"
+        elif d.get('etiqueta_estado'):
+            doi_meta = ''
+            doi_meta_line = f'<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">{d.get("etiqueta_estado")}</span>'
+            doi_apa = f"https://ciencias.derenzin.com/despachos/{slug}.html"
         else:
             doi_meta = ''
             doi_meta_line = '<span class="fecha" style="color: var(--marca-primario); font-weight: 600;">Estado: Preprint en revisión • Radicación en Zenodo CERN en proceso</span>'
             doi_apa = '[Preprint institucional en revisión de autor • Radicación en Zenodo CERN en trámite]'
+
+        badge_tipo = d.get('badge_tipo', 'DESPACHO INSTITUCIONAL')
+        cuerpo_html = d.get('cuerpo_html')
+        if cuerpo_html:
+            cuerpo_render = cuerpo_html
+        else:
+            plataforma_nota = d.get(
+                'plataforma_nota',
+                f"Este despacho forma parte de la serie de investigaciones operativas del <strong>{d.get('activo_relacionado')}</strong>."
+            )
+            cuerpo_render = f"""
+          <h3 style="font-size: 18px; margin-top: 24px; color: var(--texto);">Resumen Ejecutivo & Fundamento Biofísico</h3>
+          <p style="text-align: justify;">{d.get('resumen')}</p>
+
+          <h3 style="font-size: 18px; margin-top: 28px; color: var(--texto);">Plataforma y Sensores Vinculados</h3>
+          <p style="text-align: justify;">{plataforma_nota}</p>
+            """
 
         html_item = f"""<!DOCTYPE html>
 <html lang="es">
@@ -377,17 +405,22 @@ def compilar_despachos_detalle(despachos):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{d.get('titulo')} — Observatorio de Ciencias</title>
-  
+  <meta name="description" content="{html.escape(str(d.get('resumen', '')))}">
+  <link rel="canonical" href="https://ciencias.derenzin.com/despachos/{slug}.html">
+
   <meta name="citation_title" content="{d.get('titulo')}">
   <meta name="citation_author" content="{d.get('autor')}">
   <meta name="citation_publication_date" content="{d.get('fecha')}">
   {doi_meta}
 
-  <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  {render_cabecera("despachos")}
+  {render_cabecera("despachos", prefix="../")}
 
   <main class="contenido pagina-noticia con-sidebar-grid">
     <div class="layout-grid-sidebar">
@@ -395,36 +428,29 @@ def compilar_despachos_detalle(despachos):
         <header class="noticia-detalle-cabecera">
           <div style="display: flex; gap: 8px; margin-bottom: 12px;">
             <span class="categoria-badge">{d.get('categoria')}</span>
-            <span class="badge-despacho-propio">DESPACHO INSTITUCIONAL</span>
+            <span class="badge-despacho-propio">{badge_tipo}</span>
           </div>
           <h1 class="noticia-detalle-titulo">{d.get('titulo')}</h1>
           <p style="font-size: 15px; color: var(--texto-suave); font-style: italic; margin-bottom: 16px;">{d.get('titulo_en', '')}</p>
           <div class="noticia-meta">
-            <span class="fuente">Investigador Responsable: <strong>{d.get('autor')}</strong></span>
-            <span class="fecha">Radicado: {formatear_fecha(d.get('fecha'))}</span>
+            <span class="fuente">Autor: <strong>{d.get('autor')}</strong></span>
+            <span class="fecha">Publicado: {formatear_fecha(d.get('fecha'))}</span>
             {doi_meta_line}
           </div>
         </header>
 
         <figure class="noticia-imagen" style="margin: 24px 0;">
-          <img src="{d.get('imagen')}" alt="{d.get('titulo')}">
+          <img src="../{str(d.get('imagen', '')).lstrip('/')}" alt="{d.get('titulo')}">
           <figcaption>{d.get('imagen_pie', 'Telemetría Satelital')}</figcaption>
         </figure>
 
         <div class="noticia-cuerpo-texto" style="font-size: 17px; line-height: 1.7; color: var(--texto);">
-          <h3 style="font-size: 18px; margin-top: 24px; color: var(--texto);">Resumen Ejecutivo & Fundamento Biofísico</h3>
-          <p style="text-align: justify;">{d.get('resumen')}</p>
-
-          <h3 style="font-size: 18px; margin-top: 28px; color: var(--texto);">Plataforma y Sensores Vinculados</h3>
-          <p style="text-align: justify;">
-            Este despacho forma parte de la serie de investigaciones operativas del <strong>{d.get('activo_relacionado')}</strong>. 
-            Los datos multiespectrales crudos fueron procesados bajo la metodología de reflectancia de superficie (BOA) calibrada para las condiciones atmosféricas del Ecuador.
-          </p>
+          {cuerpo_render}
 
           <div style="background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; margin: 24px 0;">
-            <strong style="display: block; font-size: 13px; color: var(--texto); margin-bottom: 6px;">CÓMO CITAR ESTE DESPACHO (APA 7ma Edición):</strong>
+            <strong style="display: block; font-size: 13px; color: var(--texto); margin-bottom: 6px;">CÓMO CITAR ESTE ARTÍCULO (APA 7ma Edición):</strong>
             <code style="display: block; font-family: var(--fuente); font-size: 12px; color: var(--texto-tenue); line-height: 1.5;">
-              Derenzin Martínez, F. G. ({d.get('fecha')[:4]}). <em>{d.get('titulo')}</em> (Technical Dispatch Nro. {d.get('id')}). Observatorio de Ciencias de la Tierra y Clima Espacial, DERENZIN S.A.S. {doi_apa}
+              Derenzin Martínez, F. G. ({d.get('fecha')[:4]}). <em>{d.get('titulo')}</em> (Nota Nro. {d.get('id')}). Observatorio de Ciencias de la Tierra y Clima Espacial, DERENZIN S.A.S. {doi_apa}
             </code>
           </div>
 
@@ -434,11 +460,11 @@ def compilar_despachos_detalle(despachos):
         </div>
       </article>
 
-      {render_sidebar()}
+      {render_sidebar(prefix="../")}
     </div>
   </main>
 
-  {render_pie()}
+  {render_pie(prefix="../")}
 </body>
 </html>
 """
@@ -543,11 +569,11 @@ def compilar_observatorios():
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Observatorios en Producción — Observatorio de Ciencias</title>
-  <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  {render_cabecera("observatorios")}
+  {render_cabecera("observatorios", prefix="")}
 
   <main class="contenido pagina-noticia con-sidebar-grid">
     <div class="layout-grid-sidebar">
@@ -556,13 +582,13 @@ def compilar_observatorios():
 
         <div style="background: #ffffff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; margin-bottom: 28px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <h2 style="font-size: 18px; margin: 0; color: var(--texto);">1. Observatorio Meteorológico del Litoral</h2>
+            <h2 style="font-size: 18px; margin: 0; color: var(--texto);">1. Observatorio Climatológico Académico</h2>
             <span class="badge-peer-reviewed">● TELEMETRÍA EN VIVO</span>
           </div>
           <p style="font-size: 15px; line-height: 1.6; color: var(--texto-tenue); text-align: justify; margin-bottom: 14px;">
             Plataforma de vigilancia sinóptica marina y atmosférica alojada en servidor Debian institucional. 
-            Procesa en tiempo real los destellos y eventos de energía del sensor GLM (Geostationary Lightning Mapper) de GOES-19 cada 20 segundos, 
-            la temperatura de brillo en la banda limpia infrarroja ABI Banda 13 (10.3 μm), y las estaciones mareográficas costeras de La Libertad y Esmeraldas.
+            Visualiza destellos y eventos de energía del sensor GLM (Geostationary Lightning Mapper) de GOES-19 (cuadros de 2 ms, archivos cada 20 s), 
+            la temperatura de brillo en la banda limpia infrarroja ABI Banda 13 (10,3 μm), y las estaciones mareográficas costeras de la red UNESCO/IOC.
           </p>
           <a href="https://geo.euroamericano.edu.ec" target="_blank" rel="noopener noreferrer" style="font-weight: 700; color: var(--enlace); text-decoration: none;">
             Abrir geo.euroamericano.edu.ec (Suite Bilingüe ES/EN) →
@@ -602,10 +628,10 @@ def compilar_archivo(despachos, articulos):
 
     filas_despachos = []
     for d in despachos:
-        doi_meta_archivo = f"DOI: {d.get('doi')}" if d.get('doi') else "Depósito Zenodo en proceso"
+        doi_meta_archivo = f"DOI: {d.get('doi')}" if d.get('doi') else (d.get('etiqueta_estado') or "Depósito Zenodo en proceso")
         filas_despachos.append(f"""
         <li>
-          <a href="/despachos/{d.get('slug')}.html">{d.get('titulo')}</a>
+          <a href="despachos/{d.get('slug')}.html">{d.get('titulo')}</a>
           <span class="sidebar-recientes-fecha">{formatear_fecha(d.get('fecha'))} • {doi_meta_archivo}</span>
         </li>
         """)
@@ -630,11 +656,11 @@ def compilar_archivo(despachos, articulos):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archivo Histórico — Observatorio de Ciencias</title>
-  <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  {render_cabecera("archivo")}
+  {render_cabecera("archivo", prefix="")}
 
   <main class="contenido pagina-noticia con-sidebar-grid">
     <div class="layout-grid-sidebar">

@@ -77,7 +77,7 @@ Los borradores y preprints técnicos se encuentran en la cola interna `data/borr
 
 | Código | Título del Despacho | Metodología | Estado DOI |
 |---|---|---|---|
-| `DISP-2026-001` | Diagnóstico Biofísico y Monitoreo de Estrés Hídrico en Maíz Duro (*Zea mays L.*) en Montalvo | Sentinel-2 L2A, NDVI vs NDMI en floración R1 | `10.5281/zenodo.14208001` |
-| `DISP-2026-002` | Fenomenología de la Saturación del Dosel: Evaluación NDVI vs NDRE en Arrozales de Babahoyo | Sentinel-2C L2A (805 px), banda B05 RedEdge | `10.5281/zenodo.14208002` |
-| `DISP-2026-003` | Arquitectura Computacional de Ingesta Continua y Telemetría de Tormentas (GOES-19 GLM) | Pipeline netCDF4, ABI B13, Golfo de Guayaquil | `10.5281/zenodo.14208003` |
-| `DISP-2026-004` | Clima Espacial Ecuatorial y Riesgo de Degradación GNSS/RTK durante el Máximo Solar 25 | Rayos X GOES, Kp, centelleo ionosférico | `10.5281/zenodo.14208004` |
+| `DISP-2026-001` | Diagnóstico Biofísico y Monitoreo de Estrés Hídrico en Maíz Duro (*Zea mays L.*) en Montalvo | Sentinel-2 L2A, NDVI vs NDMI en floración R1 | *Pendiente de radicación* |
+| `DISP-2026-002` | Fenomenología de la Saturación del Dosel: Evaluación NDVI vs NDRE en Arrozales de Babahoyo | Sentinel-2C L2A (805 px), banda B05 RedEdge | *Pendiente de radicación* |
+| `DISP-2026-003` | Arquitectura Computacional de Ingesta Continua y Telemetría de Tormentas (GOES-19 GLM) | Pipeline netCDF4, ABI B13, Golfo de Guayaquil | *Pendiente de radicación* |
+| `DISP-2026-004` | Clima Espacial Ecuatorial y Riesgo de Degradación GNSS/RTK durante el Máximo Solar 25 | Rayos X GOES, Kp, centelleo ionosférico | *Pendiente de radicación* |

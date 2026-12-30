@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071120"/>
+      <stop offset="100%" stop-color="#0f213a"/>
+    </linearGradient>
+    <radialGradient id="earth" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="60%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </radialGradient>
+    <linearGradient id="coneGeo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="340" rx="10" fill="url(#bg)"/>
+  <text x="28" y="34" fill="#f8fafc" font-size="16" font-weight="800" letter-spacing="0.4">ARQUITECTURA ORBITAL: POR QUÉ NECESITAMOS DOS FAMILIAS DE SATÉLITES</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="11.5">Comparación esquemática (no a escala geométrica real) • Órbita Geoestacionaria (GEO) frente a Órbita Polar / Heliosíncrona (LEO)</text>
+
+  <!-- Panel Izquierdo: Diagrama Orbital -->
+  <rect x="28" y="72" width="530" height="240" rx="8" fill="#0b192c" stroke="#1e3a5f" stroke-width="1"/>
+
+  <!-- Cono de visión GOES-19 -->
+  <polygon points="482,192 184,126 184,258" fill="url(#coneGeo)"/>
+  <line x1="482" y1="192" x2="184" y2="126" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+  <line x1="482" y1="192" x2="184" y2="258" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+
+  <!-- Órbita LEO -->
+  <ellipse cx="150" cy="192" rx="92" ry="96" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- Tierra -->
+  <circle cx="150" cy="192" r="68" fill="url(#earth)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.5"/>
+  <!-- Ecuador -->
+  <line x1="82" y1="192" x2="218" y2="192" stroke="#bae6fd" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+  <text x="90" y="186" fill="#bae6fd" font-size="9" font-weight="600">0° ECUADOR</text>
+  <!-- Punto Ecuador/Guayas -->
+  <circle cx="209" cy="200" r="4.5" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="148" y="218" fill="#bbf7d0" font-size="9.5" font-weight="700">Golfo de Guayaquil</text>
+
+  <!-- Satélite LEO -->
+  <g transform="translate(150,96)">
+    <rect x="-12" y="-5" width="24" height="10" rx="2" fill="#f59e0b"/>
+    <rect x="-24" y="-3" width="10" height="6" fill="#fbbf24"/>
+    <rect x="14" y="-3" width="10" height="6" fill="#fbbf24"/>
+  </g>
+  <text x="184" y="96" fill="#fbbf24" font-size="11" font-weight="700">LEO · Sentinel-2 (~786 km)</text>
+  <text x="184" y="110" fill="#cbd5e1" font-size="10">Órbita polar • 10–20 m • pasa cada 5 días</text>
+
+  <!-- Satélite GEO -->
+  <g transform="translate(482,192)">
+    <rect x="-14" y="-7" width="28" height="14" rx="2" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1"/>
+    <rect x="-3" y="-26" width="6" height="17" fill="#38bdf8"/>
+    <rect x="-3" y="9" width="6" height="17" fill="#38bdf8"/>
+  </g>
+  <line x1="218" y1="192" x2="458" y2="192" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+  <text x="336" y="185" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="middle">35.786 km (fijo a 75,2° O)</text>
+  <text x="482" y="236" fill="#38bdf8" font-size="11.5" font-weight="800" text-anchor="middle">GOES-19</text>
+  <text x="482" y="251" fill="#cbd5e1" font-size="10" text-anchor="middle">Disco completo ~10 min</text>
+  <text x="482" y="264" fill="#cbd5e1" font-size="10" text-anchor="middle">ABI 2 km • GLM ~8 km</text>
+
+  <!-- Panel Derecho: Compromiso Físico -->
+  <rect x="576" y="72" width="316" height="114" rx="8" fill="#0b253f" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="594" y="96" fill="#38bdf8" font-size="12" font-weight="800">GOES-19 (GEO) · VIGILANCIA CONTINUA</text>
+  <text x="594" y="116" fill="#e2e8f0" font-size="10.8">• Escanea Sudamérica día y noche (~10 min).</text>
+  <text x="594" y="135" fill="#e2e8f0" font-size="10.8">• GLM: cuadros de 2 ms (archivos cada 20 s).</text>
+  <text x="594" y="154" fill="#e2e8f0" font-size="10.8">• Ideal para: tormentas, convección, ciclones.</text>
+  <text x="594" y="173" fill="#94a3b8" font-size="10.2">• Límite: no distingue parcelas (&lt; 2 km).</text>
+
+  <rect x="576" y="198" width="316" height="114" rx="8" fill="#271c0a" stroke="#d97706" stroke-width="1.2"/>
+  <text x="594" y="222" fill="#fbbf24" font-size="11.5" font-weight="800">SENTINEL-2 (LEO) · OBSERVACIÓN TERRESTRE</text>
+  <text x="594" y="241" fill="#e2e8f0" font-size="10.8">• Foto del mismo sitio cada 5 días (2 satélites).</text>
+  <text x="594" y="259" fill="#e2e8f0" font-size="10.8">• 10 a 20 m (NDVI: 10 m; NDMI/NDRE: 20 m).</text>
+  <text x="594" y="277" fill="#e2e8f0" font-size="10.8">• Ideal para: cultivos, cuencas y cobertura.</text>
+  <text x="594" y="295" fill="#94a3b8" font-size="10.2">• Límite: las nubes bloquean el sensor óptico.</text>
+</svg>

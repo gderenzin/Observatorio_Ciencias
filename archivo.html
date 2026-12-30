@@ -4,30 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archivo Histórico — Observatorio de Ciencias</title>
-  <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   
   <header class="cabecera">
     <div class="cabecera-contenido">
-      <a href="/index.html" class="marca-enlace">
-        <img src="/assets/logo-derenzin.png" alt="DERENZIN" class="marca-logo">
+      <a href="index.html" class="marca-enlace">
+        <img src="assets/logo-derenzin.png" alt="DERENZIN" class="marca-logo">
         <div class="marca-texto">
           <span class="marca-titulo">Observatorio de Ciencias</span>
           <span class="marca-byline">Teledetección, Geociencias & Clima Espacial • <strong>DERENZIN S.A.S.</strong></span>
         </div>
       </a>
       <nav class="nav">
-        <a href="/index.html" >Portada</a>
-        <a href="/archivo.html" class="activo">Archivo</a>
+        <a href="index.html" >Portada</a>
+        <a href="archivo.html" class="activo">Archivo</a>
         <a href="https://geo.euroamericano.edu.ec" target="_blank" rel="noopener noreferrer">Observatorio Litoral ↗</a>
         <a href="https://espacial.euroamericano.edu.ec" target="_blank" rel="noopener noreferrer">Clima Espacial ↗</a>
         <a href="https://noticias.derenzin.com" target="_blank" rel="noopener noreferrer">Ciberseguridad ↗</a>
       </nav>
     </div>
   </header>
-  <script src="/assets/cabecera-sticky.js" defer></script>
+  <script src="assets/cabecera-sticky.js" defer></script>
     
 
   <main class="contenido pagina-noticia con-sidebar-grid">
@@ -37,7 +37,12 @@
 
         <h2 class="seccion-titulo" style="font-size: 20px;">Boletín Propio: Despachos del Observatorio</h2>
         <ul class="sidebar-recientes" style="margin-bottom: 36px;">
-          <li style="color: var(--texto-suave); font-style: italic; list-style: none;">No hay despachos publicados actualmente. Los borradores se encuentran en bandeja de auditoría interna.</li>
+          
+        <li>
+          <a href="despachos/ojos-fijos-35786-km-goes19-tormentas-ecuador.html">Ojos fijos a 35.786 kilómetros: qué es el satélite GOES-19 y cómo vigila las tormentas sobre el Ecuador</a>
+          <span class="sidebar-recientes-fecha">30 de diciembre de 2026 • Nota técnica fundacional • Serie Teledetección</span>
+        </li>
+        
         </ul>
 
         <h2 class="seccion-titulo" style="font-size: 20px;">Literatura Externa Validada</h2>
@@ -56,10 +61,10 @@
               <span style="font-size: 10px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 2px 6px; border-radius: 3px;">● EN VIVO</span>
             </div>
             <div style="width: 100%; height: 180px; border-radius: var(--radio-chico); overflow: hidden; border: 1px solid var(--borde); margin-bottom: 10px; background: #070d1e; position: relative;">
-              <iframe src="/mini-mapa.html" title="Consola Leaflet de Radar y Telemetría del Litoral" style="width: 100%; height: 100%; border: 0; display: block;" loading="lazy"></iframe>
+              <iframe src="mini-mapa.html" title="Consola Leaflet de Radar y Telemetría del Litoral" style="width: 100%; height: 100%; border: 0; display: block;" loading="lazy"></iframe>
             </div>
             <p style="font-size: 12px; color: var(--texto-tenue); margin: 0 0 10px 0; line-height: 1.45;">
-              Sensor <strong>GOES-19 GLM</strong> de rayos cada 20s, canales ABI infrarrojos y estaciones mareográficas públicas de libre acceso en tiempo real.
+              Sensor <strong>GOES-19 GLM</strong> (cuadros de 2 ms, archivos cada 20 s), canales ABI infrarrojos y estaciones mareográficas públicas de libre acceso en tiempo real.
             </p>
             <a href="https://geo.euroamericano.edu.ec" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 8px 12px; background: #0f172a; color: #38bdf8; font-size: 11px; font-weight: 700; border-radius: var(--radio-chico); text-decoration: none; border: 1px solid #1e293b; box-sizing: border-box;">
               Acceder a geo.euroamericano.edu.ec ↗
@@ -73,10 +78,10 @@
               <span style="font-size: 10px; font-weight: 700; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 3px;">● CICLO 25</span>
             </div>
             <a href="https://espacial.euroamericano.edu.ec" target="_blank" rel="noopener" style="display: block; position: relative; overflow: hidden; border-radius: var(--radio-chico); border: 1px solid var(--borde); margin-bottom: 10px; background: #000;">
-              <video autoplay loop muted playsinline poster="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0131.jpg" style="width: 100%; height: 160px; object-fit: cover; display: block;" onerror="this.poster='/imagenes/suvi_flare_131.png'">
+              <video autoplay loop muted playsinline poster="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0131.jpg" style="width: 100%; height: 160px; object-fit: cover; display: block;" onerror="this.poster='imagenes/suvi_flare_131.png'">
                 <source src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0131.mp4" type="video/mp4">
                 <source src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.mp4" type="video/mp4">
-                <source src="/assets/video/solar_flare_loop.mp4" type="video/mp4">
+                <source src="assets/video/solar_flare_loop.mp4" type="video/mp4">
               </video>
               <div style="position: absolute; bottom: 6px; left: 6px; background: rgba(3, 7, 18, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; padding: 2px 6px; display: flex; align-items: center; gap: 4px;">
                 <span style="width: 6px; height: 6px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
@@ -115,7 +120,7 @@
     <div class="pie-contenido">
       <div class="pie-marca">
         <a href="https://derenzin.com" target="_blank" rel="noopener noreferrer" class="pie-marca-enlace">
-          <img src="/assets/logo-derenzin.png" alt="DERENZIN" class="pie-logo">
+          <img src="assets/logo-derenzin.png" alt="DERENZIN" class="pie-logo">
           <span class="pie-marca-nombre">DERENZIN S.A.S.</span>
         </a>
         <p class="pie-tagline">Centro de Teledetección y Heliofísica de DERENZIN S.A.S. — <a href="https://derenzin.com" target="_blank" rel="noopener noreferrer">derenzin.com ↗</a></p>
@@ -123,7 +128,7 @@
       <div class="pie-legal">
         <p><strong>Portal Científico Independiente:</strong> Plataforma de análisis e investigación de DERENZIN S.A.S., basada en datos satelitales abiertos de libre acceso público (Open Data) provistos por agencias científicas internacionales (NOAA, NASA y Programa Copernicus de la Unión Europea).</p>
         <p class="pie-fuentes">Fuentes de Telemetría Pública: NOAA GOES-19 ABI/GLM, NASA GSFC SDO/AIA, Constelación Copernicus Sentinel y NOAA SWPC.</p>
-        <p class="pie-copyright">© 2026 DERENZIN S.A.S. — Prof. Ing. Feddor Gabriel Derenzin Martínez. Todos los derechos reservados.</p>
+        <p class="pie-copyright">© 2026 DERENZIN S.A.S. — Prof. Feddor Gabriel Derenzin Martínez. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
