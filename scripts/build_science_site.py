@@ -320,7 +320,7 @@ def compilar_portada(despachos, articulos):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261230m">
 </head>
 <body>
   {render_cabecera("inicio", prefix="")}
@@ -418,7 +418,7 @@ def compilar_despachos_detalle(despachos):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=20261230m">
 </head>
 <body>
   {render_cabecera("despachos", prefix="../")}
@@ -571,7 +571,7 @@ def compilar_observatorios():
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Observatorios en Producción — Observatorio de Ciencias</title>
   <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261230m">
 </head>
 <body>
   {render_cabecera("observatorios", prefix="")}
@@ -658,7 +658,7 @@ def compilar_archivo(despachos, articulos):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archivo Histórico — Observatorio de Ciencias</title>
   <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261230m">
 </head>
 <body>
   {render_cabecera("archivo", prefix="")}

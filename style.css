@@ -1348,6 +1348,37 @@ html, body {
   word-break: break-word;
 }
 
+/* En páginas de detalle, nunca recortar infografías ni superponer el pie sobre la imagen */
+.noticia-detalle > .noticia-imagen {
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  background: #0f172a;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.noticia-detalle > .noticia-imagen img {
+  width: 100%;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+.noticia-detalle > .noticia-imagen figcaption {
+  position: static !important;
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  padding: 10px 14px !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  border-top: 1px solid #334155;
+}
+
+/* En la tarjeta destacada de portada, mostrar gráficos SVG completos sin recortar */
+.destacada .noticia-imagen img[src$=".svg"] {
+  object-fit: contain !important;
+  background: #0f172a;
+}
+
 @media (max-width: 1023px) {
   .layout-grid-sidebar {
     grid-template-columns: minmax(0, 1fr);
@@ -1355,33 +1386,48 @@ html, body {
 }
 
 @media (max-width: 768px) {
+  /* En móvil, cabecera normal sin encogerse ni tapar el artículo al hacer scroll */
+  .cabecera {
+    position: static !important;
+  }
+
   .cabecera-contenido {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 10px;
-    padding: 10px 14px;
+    padding: 12px 14px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .marca-enlace {
     max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .marca-texto {
+    min-width: 0;
   }
 
   .marca-titulo {
     font-size: 16px;
+    text-align: left;
   }
 
   .marca-byline {
     font-size: 11px;
+    text-align: left;
   }
 
   .nav {
     display: flex;
     flex-wrap: nowrap;
+    justify-content: flex-start;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     width: 100%;
-    gap: 12px;
-    padding-bottom: 4px;
+    gap: 14px;
+    padding: 4px 0 6px 0;
   }
 
   .nav a {
