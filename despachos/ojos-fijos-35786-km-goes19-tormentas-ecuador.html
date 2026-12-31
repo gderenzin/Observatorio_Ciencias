@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=20261230m">
+  <link rel="stylesheet" href="../style.css?v=20261230h">
 </head>
 <body>
   
@@ -29,6 +29,7 @@
           <span class="marca-byline">Teledetección, Geociencias & Clima Espacial • <strong>DERENZIN S.A.S.</strong></span>
         </div>
       </a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" onclick="var h=this.closest('.cabecera');var open=h.classList.toggle('menu-abierto');this.setAttribute('aria-expanded',open);this.textContent=open?'✕':'☰';">☰</button>
       <nav class="nav">
         <a href="../index.html" >Portada</a>
         <a href="../archivo.html" >Archivo</a>

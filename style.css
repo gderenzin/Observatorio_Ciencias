@@ -1385,23 +1385,40 @@ html, body {
   }
 }
 
+/* Botón hamburguesa: oculto en escritorio */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
 @media (max-width: 768px) {
-  /* En móvil, cabecera normal sin encogerse ni tapar el artículo al hacer scroll */
+  /* En móvil, cabecera compacta con botón hamburguesa ☰ */
   .cabecera {
     position: static !important;
   }
 
   .cabecera-contenido {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 12px 14px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
     width: 100%;
     box-sizing: border-box;
   }
 
   .marca-enlace {
-    max-width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
     justify-content: flex-start;
   }
 
@@ -1410,30 +1427,44 @@ html, body {
   }
 
   .marca-titulo {
-    font-size: 16px;
+    font-size: 15.5px;
     text-align: left;
   }
 
   .marca-byline {
-    font-size: 11px;
+    font-size: 10.5px;
     text-align: left;
   }
 
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .nav {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
-    gap: 14px;
-    padding: 4px 0 6px 0;
+    gap: 2px;
+    padding: 8px 0 4px 0;
+    margin-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .cabecera.menu-abierto .nav {
+    display: flex;
   }
 
   .nav a {
+    display: block;
+    width: 100%;
+    padding: 9px 6px;
+    font-size: 14px;
+    text-align: left;
+    border-radius: 4px;
     white-space: nowrap;
-    flex: 0 0 auto;
-    font-size: 13px;
   }
 
   .noticia-cuerpo-texto {
